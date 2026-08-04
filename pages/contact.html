@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the Scholar team. Get support, share feedback, or inquire about partnerships and enterprise solutions.">
+    <title>Contact | Scholar Protocol</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="getting-started.html">Get Started</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>Contact Us</h1>
+                <p>Initialize a secure communication channel with the Scholar team.</p>
+            </div>
+
+            <!-- Contact Form -->
+            <section class="content-section fade-in">
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">ID / Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="J. Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="user@node.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Vector *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select Routing</option>
+                            <option value="support">Technical Support</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="enterprise">Enterprise Protocol</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Payload *</label>
+                        <textarea id="message" name="message" required placeholder="Transmit payload here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary-solid" style="width: 100%;">Transmit</button>
+                </form>
+            </section>
+
+            <!-- Other Contact Methods -->
+            <section class="content-section fade-in" style="text-align: left;">
+                <h2>Alternate Vectors</h2>
+                <div class="features-grid" style="margin-top: var(--sp-xl);">
+                    <div class="feature-card">
+                        <div class="feature-icon">[EM]</div>
+                        <h3>Email</h3>
+                        <p>support@scholar.protocol</p>
+                        <p style="font-size: var(--text-xs); color: var(--fg-dim); font-family: var(--font-mono);">Ping < 24h</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">[DC]</div>
+                        <h3>Discord Node</h3>
+                        <p>Join active network</p>
+                        <a href="#" class="learn-more">Connect â†’</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">[XT]</div>
+                        <h3>X / Twitter</h3>
+                        <p>@ScholarAgent</p>
+                        <a href="#" class="learn-more">Follow â†’</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Scholar</h4>
+                    <p>Autonomous research agent for the modern age. Accelerating raw knowledge discovery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Index</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="how-it-works.html">Protocol</a></li>
+                        <li><a href="getting-started.html">Start</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">API Ref</a></li>
+                        <li><a href="#">Log</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Network</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">X (Twitter)</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">System Mail</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scholar Protocol. Built for raw discovery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* ===========================================
+   SCHOLAR — Responsive Overrides
+   (Most responsive styles are now inline in style.css)
+   This file handles any additional edge cases.
+   =========================================== */
+
+/* Ensure smooth transitions on orientation change */
+@media (max-width: 767px) {
+    .nav-links {
+        overflow-y: auto;
+    }
+    
+    .nav-links.active ~ .hamburger span {
+        background: var(--fg);
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .hamburger,
+    .theme-toggle,
+    .hero::before {
+        display: none !important;
+    }
+    
+    .page-content {
+        padding-top: 0;
+    }
+    
+    body {
+        color: #000;
+        background: #fff;
+    }
+}

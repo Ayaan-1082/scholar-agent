@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login or create an account on Scholar.">
+    <title>Login / Sign Up | Scholar Protocol</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="auth">
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="getting-started.html">Get Started</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Access Terminal</h2>
+                <p>Initialize secure session state.</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" type="button" data-tab="login">Login</button>
+                <button class="auth-tab" type="button" data-tab="signup">Register</button>
+            </div>
+            <div class="auth-forms">
+                <form id="loginForm" class="auth-form active" data-scholar-auth="true">
+                    <div id="loginAlert"></div>
+                    <div class="form-group">
+                        <label for="loginEmail">Network Address</label>
+                        <input type="email" id="loginEmail" name="email" placeholder="user@node.com" required autocomplete="email">
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Cipher Key</label>
+                        <div class="password-field">
+                            <input type="password" id="loginPassword" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="current-password">
+                            <button type="button" class="password-toggle" data-target="loginPassword">Show</button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn-full btn-auth">Authenticate</button>
+                </form>
+
+                <form id="signupForm" class="auth-form" data-scholar-auth="true">
+                    <div id="signupAlert"></div>
+                    <div class="form-group">
+                        <label for="signupName">ID Designation</label>
+                        <input type="text" id="signupName" name="name" placeholder="J. Doe" required autocomplete="name">
+                        <div class="error-message" id="signupNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Network Address</label>
+                        <input type="email" id="signupEmail" name="email" placeholder="user@node.com" required autocomplete="email">
+                        <div class="error-message" id="signupEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Cipher Key</label>
+                        <div class="password-field">
+                            <input type="password" id="signupPassword" name="password" placeholder="> 8 chars" required autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-target="signupPassword">Show</button>
+                        </div>
+                        <div class="password-strength"><div class="password-strength-bar" id="passwordStrengthBar"></div></div>
+                        <div class="error-message" id="signupPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Verify Key</label>
+                        <div class="password-field">
+                            <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Re-enter cipher" required autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-target="signupConfirmPassword">Show</button>
+                        </div>
+                        <div class="error-message" id="signupConfirmPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn-full btn-auth">Initialize Account</button>
+                    <p class="terms">This static node writes data to local browser storage only.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/scholar-app.js"></script>
+</body>
+</html>

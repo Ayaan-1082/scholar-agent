@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scholar - Autonomous Research Agent that revolutionizes how you conduct research. AI-powered research assistant for academics and professionals.">
+    <title>Scholar | Autonomous Research Agent</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/features.html">Features</a></li>
+                <li><a href="pages/how-it-works.html">How It Works</a></li>
+                <li><a href="pages/getting-started.html">Get Started</a></li>
+                <li><a href="pages/about.html">About</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+                <li><a href="pages/dashboard.html">Dashboard</a></li>
+                <li><a href="pages/login.html">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Autonomous <span class="accent">Research</span> Agent</h1>
+            <p>Scholar autonomously researches any topic, synthesizes information from disparate sources, and delivers comprehensive, cited reports. Fast, objective, and relentless.</p>
+            <div class="hero-buttons">
+                <a href="pages/getting-started.html" class="btn btn-primary">Start Free</a>
+                <a href="pages/how-it-works.html" class="btn btn-secondary">Learn Protocol</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>System Capabilities</h2>
+                <p>Accelerate your research with intelligent automation that saves time and improves structural quality.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[01]</div>
+                    <h3>Autonomous Ingestion</h3>
+                    <p>Scholar independently searches, reads, and analyzes hundreds of sources to compile comprehensive research on any topic parameter.</p>
+                    <a href="pages/features.html#source-ingestion" class="learn-more">Details â†’</a>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[02]</div>
+                    <h3>Data Synthesis</h3>
+                    <p>Advanced algorithms merge information from disparate sources into coherent, well-structured insights and hierarchical summaries.</p>
+                    <a href="pages/features.html#decision-engine" class="learn-more">Details â†’</a>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[03]</div>
+                    <h3>Source Citation</h3>
+                    <p>Every piece of information is strictly attributed with automatic citation generation in primary academic formats (APA, MLA, Chicago).</p>
+                    <a href="pages/features.html#decision-log" class="learn-more">Details â†’</a>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[04]</div>
+                    <h3>Real-Time Sync</h3>
+                    <p>Continuous monitoring of active sources ensures your research stays aligned with the absolute latest developments in the field.</p>
+                    <a href="pages/features.html#knowledge-map" class="learn-more">Details â†’</a>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[05]</div>
+                    <h3>Precision Filter</h3>
+                    <p>Rigorous relevance scoring eliminates noise, ensuring only mathematically pertinent information reaches your final data set.</p>
+                    <a href="pages/features.html#contradiction-handling" class="learn-more">Details â†’</a>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">[06]</div>
+                    <h3>Total Privacy</h3>
+                    <p>Your research queries and data are locally encrypted. Complete confidentiality for sensitive enterprise or academic topics.</p>
+                    <a href="pages/features.html#login-signup" class="learn-more">Details â†’</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Scholar</h4>
+                    <p>Autonomous research agent for the modern age. Accelerating raw knowledge discovery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Index</h4>
+                    <ul class="footer-links">
+                        <li><a href="pages/features.html">Features</a></li>
+                        <li><a href="pages/how-it-works.html">Protocol</a></li>
+                        <li><a href="pages/getting-started.html">Start</a></li>
+                        <li><a href="pages/about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">API Ref</a></li>
+                        <li><a href="#">Log</a></li>
+                        <li><a href="pages/contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Network</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">X (Twitter)</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">System Mail</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scholar Protocol. Built for raw discovery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

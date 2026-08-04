@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How Scholar processes sources into topic confidence and decision logs.">
+    <title>How It Works | Scholar Protocol</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html" class="active">How It Works</a></li>
+                <li><a href="getting-started.html">Get Started</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>How Scholar Works</h1>
+                <p>The current protocol runs the agent pipeline in the browser and persists state locally per signed-in user.</p>
+            </div>
+
+            <section class="content-section fade-in">
+                <h2>The Agent Pipeline</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Source Ingestion</h3>
+                            <p>The user selects a tracked topic and submits pasted text, an uploaded text file, or an article link. The source is stored with a queued status before processing begins.</p>
+                            <p>In this static build, uploaded notes are read by the browser. Article links are stored as metadata; remote article fetching is a backend roadmap item.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>Decision Engine: Belief Update</h3>
+                            <p>The local decision engine extracts candidate subtopics from the source text and updates the active topic's belief state. Existing subtopics use a weighted confidence update; new subtopics start with an initial confidence score based on the source evidence found.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Contradiction Handling</h3>
+                            <p>New claims are checked against high-confidence existing beliefs. If a claim appears to disagree, Scholar flags the conflict, lowers confidence, and keeps the conflict visible until the user adds more evidence.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <h3>Confidence Decay</h3>
+                            <p>After belief updates, stale subtopics are decayed. This models knowledge becoming less reliable when a subtopic has not been revisited for a while.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">05</div>
+                        <div class="step-content">
+                            <h3>Decision Log</h3>
+                            <p>Each cycle writes one timestamped decision entry explaining what was ingested, which confidence scores changed, whether contradictions were flagged, and whether decay was applied.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">06</div>
+                        <div class="step-content">
+                            <h3>User-Facing Views</h3>
+                            <p>The knowledge map refreshes immediately with updated red, yellow, or green confidence states. The multi-topic dashboard keeps separate mastery summaries, sources, conflicts, and logs for each tracked subject.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section fade-in">
+                <h2>Account and Persistence Layer</h2>
+                <p>Signup and login are implemented locally in the browser. A session token with an expiry timestamp controls access to the dashboard, and all topics, subtopics, sources, confidence scores, conflicts, and decision logs are scoped to the signed-in local user.</p>
+                <p>The product reference calls for server-side JWT sessions and MySQL persistence. Those backend pieces are not present in this repository, so this checkout uses localStorage instead.</p>
+            </section>
+
+            <section class="content-section fade-in">
+                <h2>Roadmap Pipeline Pieces</h2>
+                <ul>
+                    <li><strong>Remote Queue:</strong> not present. The current queue is simulated in browser state.</li>
+                    <li><strong>FetchAndAnalyzeSource job:</strong> not present. Source analysis is handled by local JavaScript.</li>
+                    <li><strong>DeepSeek extraction:</strong> not present. The extractor is deterministic and local.</li>
+                    <li><strong>DeepSeek decision justifications:</strong> not present. Decision text is assembled locally.</li>
+                    <li><strong>Database restore:</strong> not present. Browser localStorage restores the state on the same browser profile.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Scholar</h4>
+                    <p>Autonomous research agent for the modern age. Accelerating raw knowledge discovery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Index</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="how-it-works.html">Protocol</a></li>
+                        <li><a href="getting-started.html">Start</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">API Ref</a></li>
+                        <li><a href="#">Log</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Network</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">X (Twitter)</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">System Mail</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scholar Protocol. Built for raw discovery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

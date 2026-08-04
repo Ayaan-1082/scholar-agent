@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get started with Scholar - Learn how to set up your account and begin your autonomous research journey.">
+    <title>Get Started | Scholar Protocol</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="getting-started.html" class="active">Get Started</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>Get Started</h1>
+                <p>Initialize your local research environment and start your first protocol cycle.</p>
+            </div>
+
+            <!-- Step 1: Create Account -->
+            <section class="content-section fade-in">
+                <h2>01 / Initialize Session</h2>
+                <p>Begin by creating a local demo account. Since this is a client-side static build, your account and all research data will be securely stored within your browser's local storage engine.</p>
+                <div class="mt-2 mb-3">
+                    <a href="login.html" class="btn btn-primary-solid">Create Account</a>
+                </div>
+            </section>
+
+            <!-- Step 2: Access Dashboard -->
+            <section class="content-section fade-in">
+                <h2>02 / Create a Topic</h2>
+                <p>Once authenticated, access your <strong>Dashboard</strong>. Use the tracking panel to define the scope of your research by adding a new topic.</p>
+                <div class="code-block">
+                    <button class="copy-btn">Copy</button>
+                    Topic: <i>Quantum Computing Error Correction</i>
+                </div>
+                <p>The system will generate a fresh belief state for the topic and await source ingestion.</p>
+            </section>
+
+            <!-- Step 3: Ingest Data -->
+            <section class="content-section fade-in">
+                <h2>03 / Ingest Data</h2>
+                <p>Feed the system raw data. You can paste unformatted text notes, upload markdown/txt files, or input an article link. The deterministic decision engine will extract claims, update confidence scores, and flag any logical contradictions automatically.</p>
+                <div class="code-block">
+                    <button class="copy-btn">Copy</button>
+                    Source Input:<br>
+                    <i>Surface codes are currently the leading candidate for scalable quantum error correction, although they require a significant physical qubit overhead.</i>
+                </div>
+            </section>
+            
+            <!-- Step 4: Monitor Log -->
+            <section class="content-section fade-in">
+                <h2>04 / Monitor Log</h2>
+                <p>Observe the <strong>Knowledge Map</strong> and the <strong>Decision Log</strong> on your dashboard. Watch as Scholar visualizes your data into structured, hierarchical knowledge with real-time confidence metrics.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Scholar</h4>
+                    <p>Autonomous research agent for the modern age. Accelerating raw knowledge discovery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Index</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="how-it-works.html">Protocol</a></li>
+                        <li><a href="getting-started.html">Start</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">API Ref</a></li>
+                        <li><a href="#">Log</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Network</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">X (Twitter)</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">System Mail</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scholar Protocol. Built for raw discovery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

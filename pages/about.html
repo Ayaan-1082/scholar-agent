@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Scholar - the autonomous research agent. Learn about our mission, team, and the technology behind AI-powered research.">
+    <title>About | Scholar Protocol</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('scholar-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                Scholar
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="getting-started.html">Get Started</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                <span class="icon-sun" aria-hidden="true">â˜€</span>
+                <span class="icon-moon" aria-hidden="true">â˜¾</span>
+            </button>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>About Scholar</h1>
+                <p>Revolutionizing research with autonomous agents that accelerate raw knowledge discovery.</p>
+            </div>
+
+            <!-- Mission -->
+            <section class="content-section fade-in">
+                <h2>Our Mission</h2>
+                <p>Scholar was born from a simple observation: researchers spend up to 40% of their time just searching for and organizing information. We believe that autonomous systems can handle the mechanical aspects of research, freeing humans to focus on what they do best — creative synthesis and innovation.</p>
+                <p>Our mission is to democratize access to comprehensive, high-quality research by automating the tedious parts of the research protocol. Whether you're a PhD student, an enterprise analyst, or a curious learner, Scholar helps you reach structural insights faster.</p>
+            </section>
+
+            <!-- Background -->
+            <section class="content-section fade-in">
+                <h2>System Background</h2>
+                <p>Scholar started as an exploratory project at the intersection of natural language processing and deterministic information retrieval in 2023. We recognized that existing research tools were either too simplistic or required extensive training.</p>
+                <p>The goal was to engineer a robust protocol that could autonomously navigate the research landscape — parsing, synthesizing, and citing — with the thoroughness of a skilled research assistant but the computational speed of a machine.</p>
+                <p>After heavy testing, Scholar Protocol was finalized in 2026 to serve the global research network.</p>
+            </section>
+
+            <!-- Stats -->
+            <section class="content-section fade-in">
+                <h2>By The Numbers</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50K</div>
+                        <div class="stat-label">Queries Processed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2M+</div>
+                        <div class="stat-label">Sources Analyzed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K</div>
+                        <div class="stat-label">Active Nodes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Precision Rate</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tech Stack -->
+            <section class="content-section fade-in">
+                <h2>Technology Stack</h2>
+                <p>Scholar runs on a brutally efficient foundation of modern technologies:</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python 3.11</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">Transformers</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Elasticsearch</span>
+                    <span class="tech-tag">Vanilla JS</span>
+                    <span class="tech-tag">Custom CSS</span>
+                </div>
+            </section>
+
+            <!-- Open Source -->
+            <section class="content-section fade-in">
+                <h2>Open Source Core</h2>
+                <p>Scholar is proudly open-source under the MIT License. We believe that research tools should be transparent and accessible to everyone. Our core algorithms are available on GitHub, and we welcome rigorous contributions from the network.</p>
+                <p>Every research report generated by Scholar includes a detailed methodology trace explaining exactly how conclusions were mathematically reached.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Scholar</h4>
+                    <p>Autonomous research agent for the modern age. Accelerating raw knowledge discovery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Index</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="how-it-works.html">Protocol</a></li>
+                        <li><a href="getting-started.html">Start</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">API Ref</a></li>
+                        <li><a href="#">Log</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Network</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">X (Twitter)</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">System Mail</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scholar Protocol. Built for raw discovery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
